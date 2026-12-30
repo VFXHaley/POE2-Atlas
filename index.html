@@ -280,12 +280,192 @@ header .seal{width:33px;display:flex}header .mark h1{font-size:19px;letter-spaci
 .tune{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:9px 0}.tune button{font-size:13px;padding:5px 9px}.tune div{display:flex;gap:3px}.kingTip{font-size:13px} @media(max-width:540px){.tune button{font-size:12px;padding:4px 6px}.kingTip{font-size:12px}}
 
 .advCard .highGoal{display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap}.highGoal .copy{font-size:13px;padding:5px 8px}.advCard .highGoal{color:#f9d79d}.highStone .txt b{line-height:1.45}@media(min-width:311px) and (max-width:355px){.entryBtn .glyph.atlas{display:inline-block}.entryBtn b{font-size:12px}}@media(max-width:540px){.highGoal .copy{font-size:12px;padding:4px 6px}}
+
+/* Compact atlas, single-column guide. */
+[hidden]{display:none!important}
+body{padding:clamp(18px,7vh,80px) 12px 24px;background-color:#0b0c0e;background-image:var(--texture),radial-gradient(ellipse at 50% 9%,#3e3426,#141613 46%,#090a0c 88%);background-attachment:fixed}
+#book,#home{max-width:634px}
+#book:not(.folded)>header{padding:12px 19px;min-height:0;flex-wrap:nowrap;gap:8px}
+#book:not(.folded) header .guideEntry{order:0;display:flex;flex-basis:auto;gap:3px}
+#book:not(.folded) header .seal{width:49px;margin-right:3px}
+#book:not(.folded) header h1{font-size:25px;letter-spacing:.13em;white-space:nowrap}
+#book:not(.folded) header .mark small{font-size:11px;letter-spacing:.06em;white-space:nowrap;color:#c2ae8c}
+header .stars{opacity:.33}
+#book header .guideEntry button,#book:not(.folded) #pip,#book:not(.folded) #fold{font-size:13px;padding:6px 8px;line-height:1.45}
+#book header .guideEntry button{border:1px solid transparent;box-shadow:none;gap:4px;background:none;color:#ecd09a}
+#book header .guideEntry button:is(:hover,[aria-expanded=true]){background:#48321b;color:#ffe4a6;border-color:#bc8b49}
+#book header .guideEntry svg{width:16px;height:16px}
+nav{flex-direction:row-reverse}
+nav button{font-size:17px;padding:9px;letter-spacing:.08em}
+article,#view .quick{padding:15px 19px 11px}
+.mapbar,.farm{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.mapbar{padding:17px 19px 0}
+.tile{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;font-size:14px;padding:9px 0 7px;color:#d7ccba;background:linear-gradient(#28251f,#1b1b19);border-color:#544735}
+.tile[aria-pressed=true]{background:radial-gradient(ellipse at 50% 0,#785331,#36271c 90%);border-color:#e3b86e;color:#ffe5a8}
+.tile .glyph.atlas{--size:33px}
+.tile .glyph{margin:0}
+#catalog{margin:0;display:flex;color:var(--gold);border-style:dashed}
+#catalog svg{width:25px;height:33px}
+.choice,.turn,.next{display:flex;align-items:center;gap:4px}
+.choice button,.turn button,.next button{flex:1;min-width:0;font-size:14px;line-height:1.5;padding:6px 9px}
+.land,.quicktabs,.kinds,.farm,.king{margin-bottom:11px}
+.land button,.king button,.quicktabs button{border-radius:2px;background:#171715;border-color:#524734;box-shadow:none}
+.choice button[aria-pressed=true]{background:linear-gradient(#534026,#3f2f1e);border-color:#bd9359}
+.choice button:not([aria-pressed=true]):hover{color:#fff4d8;border-color:#95703a}
+.quicktabs{max-width:334px;margin:0 auto 14px}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.kinds button{padding:5px}
+.kinds button:last-child{grid-column:span 2}
+.planhead,.miniTitle{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.planhead b{font-weight:500;font-size:15px;color:var(--gold)}
+.qty button{flex:none;min-width:58px;padding:4px 8px;font-size:13px}
+.king{margin-bottom:8px}
+#book .head,#book .miniTitle{margin:1px 0 10px;gap:7px}
+#book h2{font-size:20px}
+#book .notice{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 12px;margin:0 0 9px;background:linear-gradient(90deg,#4c271a,#291d15);border:1px solid #865030;border-left:3px solid #e49452;font-size:16px;line-height:1.5;color:#ffcc8f}
+#book .notice strong:before{content:'!';display:inline-grid;place-items:center;width:17px;height:17px;font:bold 14px/1 Georgia;margin-right:8px;border:1px solid;border-radius:50%;vertical-align:1px}
+#book .notice.info{background:linear-gradient(90deg,#203633,#151f1d);border-color:#4b766c;color:#b5ddcc}
+#book .notice.info strong:before{display:none}
+#book .notice.stop{background:#371b19;border-color:#ba5649;color:#ffb097}
+#also{font-size:13px;padding:4px 8px}
+.deck{padding:0 13px;background:#111311b5;border:1px solid #57472e;box-shadow:inset 0 0 12px #0004;margin-bottom:8px}
+.deck .pick,.deck>.row+.pick{border-top:1px solid #4a3e30}
+.row{padding:9px 0;min-width:0;gap:7px}
+.row .txt{display:flex;gap:3px 14px;align-items:center;flex-wrap:wrap;line-height:1.45}
+.row .txt b{min-width:83px;font-weight:600;color:#f4e1bb}
+.row.risk b{color:#fb9e72}
+.row .txt em{color:#dfb66c;padding-right:8px}
+.row .txt span{color:#cdc6b8;font-size:14px}
+#book .row .copy,#book .miniTitle .copy{min-width:82px;font-size:14px;padding:6px 11px}
+.copy.copied{background:#1d725c;box-shadow:0 0 0 1px #a6ffdb}
+.copy.copied svg{display:none}
+.copy.copied:before{content:'✓'}
+#book .backup,#book .guide{border:0;margin:0;padding:0}
+#book :is(.backup,.guide)>summary{font-size:14px;padding:6px 2px;line-height:1.45}
+#book :is(.backup,.guide)>summary:before{margin:0 3px}
+#book .guide p b{color:#efd09a}
+#book .backup[open],#book .guide[open]{padding-bottom:8px}
+#book .backup[open]>.row{padding:7px 10px}
+#book .netBtn{margin-left:7px}
+#book .hintline{margin:-1px 0 7px}
+.checkname{margin:0 0 8px}
+.checkname .jump button{padding:4px 7px}
+#book .lead{font-size:15px;line-height:1.65;margin:7px 0 12px;color:#e3dbcb}
+#stage,#advStage{display:block;width:100%;max-width:100%;font-size:15px;background-color:#29231c;color:#fbdc9f;margin:0 0 10px}
+#stage{margin-bottom:5px}
+#book .turn,#book .next{margin-top:12px;padding:0 0 3px;border:none}
+#book :is(.turn,.next) button:last-child{background:linear-gradient(#5a4226,#362616);border-color:#c0985d;color:#ffdfa9}
+#book .begin .finish{color:#ebcf96;font-size:14px}
+#book .progress{margin-bottom:10px}
+#book footer{padding:7px 19px;font-size:13px;min-height:42px}
+#history{padding:3px 9px;font-size:12px}
+#history:disabled{display:none}
+#book #toast:not(:empty){bottom:10px;padding:7px 12px}
+@media(max-width:660px){
+ body{padding:0}
+ #book{outline:0}
+ #book:not(.folded)>header{padding:9px 10px;gap:5px}
+ #book:not(.folded) header .seal{width:37px;margin-right:0}
+ #book:not(.folded) header h1{font-size:20px;letter-spacing:.04em}
+ #book:not(.folded) header .mark small{font-size:10px;letter-spacing:0}
+ #book header .guideEntry button,#book:not(.folded) #pip,#book:not(.folded) #fold{font-size:12px;padding:5px 6px}
+ #book header .guideEntry svg{display:none!important}
+ article,#view .quick{padding:11px 12px 9px}
+ #book footer{padding:6px 12px}
+ .mapbar{padding:12px 12px 0}
+ .tile{gap:3px;font-size:13px;padding:6px 0 5px}
+ .tile .glyph.atlas{--size:29px}
+ #catalog svg{height:29px}
+ #book h2{font-size:18px}
+}
+@media(max-width:510px){
+ #book:not(.folded) header .mark small{display:none}
+ #book:not(.folded) header .seal{width:29px}
+ #book:not(.folded) header h1{font-size:18px;letter-spacing:0}
+ #book:not(.folded)>header{padding:7px 8px;gap:4px}
+ #book header .guideEntry button,#book:not(.folded) #pip,#book:not(.folded) #fold{padding:5px 4px}
+ .farm{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .farm .tile{flex-direction:row;gap:5px}
+ .farm .tile .glyph.atlas{--size:22px}
+ .tile{font-size:12px}
+ .mapbar,.farm{gap:4px}
+ .mapbar{padding:10px 9px 0}
+ nav button{padding:7px 0;font-size:15px}
+ article,#view .quick{padding:9px}
+ .choice button,.turn button,.next button{padding:5px 3px;font-size:13px}
+ .planhead b{font-size:14px}
+ .qty button{min-width:43px;padding:4px 5px}
+ .land,.king,.farm,.quicktabs{margin-bottom:9px}
+ .kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .kinds button:last-child{grid-column:auto}
+ #book .notice{font-size:14px;padding:7px 8px;margin-bottom:8px}
+ #also{font-size:12px;padding:4px 5px;white-space:normal;flex-shrink:0;max-width:40%}
+ .deck{padding:0 8px;margin-bottom:5px}
+ .row{padding:7px 0}
+ .row .txt{display:grid;gap:0}
+ .row .txt b{min-width:0;font-size:14px}
+ .row .txt span{font-size:13px}
+ #book .row .copy,#book .miniTitle .copy{min-width:72px;font-size:13px;padding:6px 7px}
+ #book :is(.backup,.guide)>summary{font-size:13px;padding:5px 2px}
+ #book footer{font-size:12px;padding:6px 9px;min-height:34px}
+ #book footer kbd{font-size:13px}
+ #history{padding:2px 6px}
+ #book .lead{font-size:14px}
+ .miniTitle{flex-wrap:wrap}
+ .miniTitle .copy{min-width:0}
+ .netBtn{font-size:12px}
+}
+@media(max-width:380px){
+ #book:not(.folded) header .seal{display:none}
+ #book:not(.folded) header h1{font-size:17px}
+ #book header .guideEntry{gap:0}
+ .tile .glyph.atlas{--size:25px}
+ #catalog svg{height:25px;width:20px}
+}
+@media(max-width:337px){
+ #book:not(.folded) header h1{font-size:15px}
+ #book:not(.folded)>header{gap:2px;padding-inline:6px}
+ #book header .guideEntry button,#book:not(.folded) #pip,#book:not(.folded) #fold{font-size:11px;padding:5px 3px}
+ .mapbar{gap:2px;padding-inline:5px}
+ .mapbar .tile{font-size:11px}
+ .farm .glyph{display:none}
+ #book .notice strong:before{display:none}
+ #book .notice{font-size:13px}
+ .checkname{flex-wrap:wrap}
+ #book .row .copy{padding-inline:5px}
+}
+
+#book:has(#high:not([hidden])) nav{display:none}
+#book .pro {padding-top:0}
+#book .pro .quicktabs{margin:0 -19px 15px;max-width:none;padding:0;background:#121211;gap:0;border-bottom:1px solid #6b5436}
+#book .pro .quicktabs button{border:none;border-radius:0;letter-spacing:.08em;font-family:var(--serif);font-weight:bold;line-height:1.4;font-size:17px;padding:8px;color:#cfbfa4}
+#book .pro .quicktabs button[aria-pressed=true]{color:#ffe1a3;background:radial-gradient(ellipse at bottom,#674923,#30251a 72%);box-shadow:inset 0 -2px #dbb06a}
+#book .pro .quicktabs button:hover{color:#fff5de}
+#book header #t15[aria-expanded=true] svg{display:none!important}
+@media(max-width:660px){
+ #book .pro .quicktabs{margin:0 -12px 10px}
+ #book header:after,#book header:before{display:none}
+}
+@media(max-width:510px){
+ #book .pro .quicktabs{margin:0 -9px 10px}
+ #book .pro .quicktabs button{font-size:15px;padding:6px 0}
+ #book .pro .row .txt{gap:0}
+ #book .pro .row{padding:5px 0}
+ #book .pro .planhead{margin-bottom:6px}
+ #book .pro .choice.king{margin-bottom:6px}
+ #book .pro .farm{margin-bottom:6px}
+}
+#book .folded header:before,#book .folded header:after{display:none}
+#book .mapbar .tile:focus-visible{outline-offset:1px}
+#book .guide .jump{margin-top:8px}
+
+
 </style></head><body>
-<main id="book"><header><div class="seal" aria-hidden="true"><svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#dbb577" stroke-width=".65"><circle r="46"/><circle r="44"/><circle r="38"/><circle r="35"/><circle r="25"/><circle r="18"/><path d="M0.00,-44.00L0.00,-38.00"/><path d="M3.83,-43.83L3.66,-41.84"/><path d="M7.64,-43.33L7.29,-41.36"/><path d="M11.39,-42.50L9.84,-36.71"/><path d="M15.05,-41.35L14.36,-39.47"/><path d="M18.60,-39.88L17.75,-38.06"/><path d="M22.00,-38.11L19.00,-32.91"/><path d="M25.24,-36.04L24.09,-34.40"/><path d="M28.28,-33.71L27.00,-32.17"/><path d="M31.11,-31.11L26.87,-26.87"/><path d="M33.71,-28.28L32.17,-27.00"/><path d="M36.04,-25.24L34.40,-24.09"/><path d="M38.11,-22.00L32.91,-19.00"/><path d="M39.88,-18.60L38.06,-17.75"/><path d="M41.35,-15.05L39.47,-14.36"/><path d="M42.50,-11.39L36.71,-9.84"/><path d="M43.33,-7.64L41.36,-7.29"/><path d="M43.83,-3.83L41.84,-3.66"/><path d="M44.00,-0.00L38.00,-0.00"/><path d="M43.83,3.83L41.84,3.66"/><path d="M43.33,7.64L41.36,7.29"/><path d="M42.50,11.39L36.71,9.84"/><path d="M41.35,15.05L39.47,14.36"/><path d="M39.88,18.60L38.06,17.75"/><path d="M38.11,22.00L32.91,19.00"/><path d="M36.04,25.24L34.40,24.09"/><path d="M33.71,28.28L32.17,27.00"/><path d="M31.11,31.11L26.87,26.87"/><path d="M28.28,33.71L27.00,32.17"/><path d="M25.24,36.04L24.09,34.40"/><path d="M22.00,38.11L19.00,32.91"/><path d="M18.60,39.88L17.75,38.06"/><path d="M15.05,41.35L14.36,39.47"/><path d="M11.39,42.50L9.84,36.71"/><path d="M7.64,43.33L7.29,41.36"/><path d="M3.83,43.83L3.66,41.84"/><path d="M0.00,44.00L0.00,38.00"/><path d="M-3.83,43.83L-3.66,41.84"/><path d="M-7.64,43.33L-7.29,41.36"/><path d="M-11.39,42.50L-9.84,36.71"/><path d="M-15.05,41.35L-14.36,39.47"/><path d="M-18.60,39.88L-17.75,38.06"/><path d="M-22.00,38.11L-19.00,32.91"/><path d="M-25.24,36.04L-24.09,34.40"/><path d="M-28.28,33.71L-27.00,32.17"/><path d="M-31.11,31.11L-26.87,26.87"/><path d="M-33.71,28.28L-32.17,27.00"/><path d="M-36.04,25.24L-34.40,24.09"/><path d="M-38.11,22.00L-32.91,19.00"/><path d="M-39.88,18.60L-38.06,17.75"/><path d="M-41.35,15.05L-39.47,14.36"/><path d="M-42.50,11.39L-36.71,9.84"/><path d="M-43.33,7.64L-41.36,7.29"/><path d="M-43.83,3.83L-41.84,3.66"/><path d="M-44.00,0.00L-38.00,0.00"/><path d="M-43.83,-3.83L-41.84,-3.66"/><path d="M-43.33,-7.64L-41.36,-7.29"/><path d="M-42.50,-11.39L-36.71,-9.84"/><path d="M-41.35,-15.05L-39.47,-14.36"/><path d="M-39.88,-18.60L-38.06,-17.75"/><path d="M-38.11,-22.00L-32.91,-19.00"/><path d="M-36.04,-25.24L-34.40,-24.09"/><path d="M-33.71,-28.28L-32.17,-27.00"/><path d="M-31.11,-31.11L-26.87,-26.87"/><path d="M-28.28,-33.71L-27.00,-32.17"/><path d="M-25.24,-36.04L-24.09,-34.40"/><path d="M-22.00,-38.11L-19.00,-32.91"/><path d="M-18.60,-39.88L-17.75,-38.06"/><path d="M-15.05,-41.35L-14.36,-39.47"/><path d="M-11.39,-42.50L-9.84,-36.71"/><path d="M-7.64,-43.33L-7.29,-41.36"/><path d="M-3.83,-43.83L-3.66,-41.84"/><g transform="rotate(0)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(45)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(90)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(135)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(180)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(225)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(270)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(315)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><circle r="10" fill="#15262a"/><circle r="7"/><path d="M0 -6L4 0 0 6 -4 0Z" fill="#81dbce"/></svg></div><div class="mark"><h1>流亡舆图</h1><small>征服者 1.0.1　·　国际服繁中</small></div>
+<main id="book"><header><div class="seal" aria-hidden="true"><svg viewBox="-51 -51 102 102" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#dbb577" stroke-width=".65"><circle r="46"/><circle r="44"/><circle r="38"/><circle r="35"/><circle r="25"/><circle r="18"/><path d="M0.00,-44.00L0.00,-38.00"/><path d="M3.83,-43.83L3.66,-41.84"/><path d="M7.64,-43.33L7.29,-41.36"/><path d="M11.39,-42.50L9.84,-36.71"/><path d="M15.05,-41.35L14.36,-39.47"/><path d="M18.60,-39.88L17.75,-38.06"/><path d="M22.00,-38.11L19.00,-32.91"/><path d="M25.24,-36.04L24.09,-34.40"/><path d="M28.28,-33.71L27.00,-32.17"/><path d="M31.11,-31.11L26.87,-26.87"/><path d="M33.71,-28.28L32.17,-27.00"/><path d="M36.04,-25.24L34.40,-24.09"/><path d="M38.11,-22.00L32.91,-19.00"/><path d="M39.88,-18.60L38.06,-17.75"/><path d="M41.35,-15.05L39.47,-14.36"/><path d="M42.50,-11.39L36.71,-9.84"/><path d="M43.33,-7.64L41.36,-7.29"/><path d="M43.83,-3.83L41.84,-3.66"/><path d="M44.00,-0.00L38.00,-0.00"/><path d="M43.83,3.83L41.84,3.66"/><path d="M43.33,7.64L41.36,7.29"/><path d="M42.50,11.39L36.71,9.84"/><path d="M41.35,15.05L39.47,14.36"/><path d="M39.88,18.60L38.06,17.75"/><path d="M38.11,22.00L32.91,19.00"/><path d="M36.04,25.24L34.40,24.09"/><path d="M33.71,28.28L32.17,27.00"/><path d="M31.11,31.11L26.87,26.87"/><path d="M28.28,33.71L27.00,32.17"/><path d="M25.24,36.04L24.09,34.40"/><path d="M22.00,38.11L19.00,32.91"/><path d="M18.60,39.88L17.75,38.06"/><path d="M15.05,41.35L14.36,39.47"/><path d="M11.39,42.50L9.84,36.71"/><path d="M7.64,43.33L7.29,41.36"/><path d="M3.83,43.83L3.66,41.84"/><path d="M0.00,44.00L0.00,38.00"/><path d="M-3.83,43.83L-3.66,41.84"/><path d="M-7.64,43.33L-7.29,41.36"/><path d="M-11.39,42.50L-9.84,36.71"/><path d="M-15.05,41.35L-14.36,39.47"/><path d="M-18.60,39.88L-17.75,38.06"/><path d="M-22.00,38.11L-19.00,32.91"/><path d="M-25.24,36.04L-24.09,34.40"/><path d="M-28.28,33.71L-27.00,32.17"/><path d="M-31.11,31.11L-26.87,26.87"/><path d="M-33.71,28.28L-32.17,27.00"/><path d="M-36.04,25.24L-34.40,24.09"/><path d="M-38.11,22.00L-32.91,19.00"/><path d="M-39.88,18.60L-38.06,17.75"/><path d="M-41.35,15.05L-39.47,14.36"/><path d="M-42.50,11.39L-36.71,9.84"/><path d="M-43.33,7.64L-41.36,7.29"/><path d="M-43.83,3.83L-41.84,3.66"/><path d="M-44.00,0.00L-38.00,0.00"/><path d="M-43.83,-3.83L-41.84,-3.66"/><path d="M-43.33,-7.64L-41.36,-7.29"/><path d="M-42.50,-11.39L-36.71,-9.84"/><path d="M-41.35,-15.05L-39.47,-14.36"/><path d="M-39.88,-18.60L-38.06,-17.75"/><path d="M-38.11,-22.00L-32.91,-19.00"/><path d="M-36.04,-25.24L-34.40,-24.09"/><path d="M-33.71,-28.28L-32.17,-27.00"/><path d="M-31.11,-31.11L-26.87,-26.87"/><path d="M-28.28,-33.71L-27.00,-32.17"/><path d="M-25.24,-36.04L-24.09,-34.40"/><path d="M-22.00,-38.11L-19.00,-32.91"/><path d="M-18.60,-39.88L-17.75,-38.06"/><path d="M-15.05,-41.35L-14.36,-39.47"/><path d="M-11.39,-42.50L-9.84,-36.71"/><path d="M-7.64,-43.33L-7.29,-41.36"/><path d="M-3.83,-43.83L-3.66,-41.84"/><g transform="rotate(0)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(45)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(90)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(135)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(180)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(225)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(270)"><path d="M0 -50 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -50 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><g transform="rotate(315)"><path d="M0 -33 L7 -8 0 0 -7 -8Z" fill="#432c18"/><path fill="#ffe3a6" d="M0 -33 V0 L-7 -8Z"/><path d="M0 -38L12 -21 0 -26 -12 -21Z" opacity=".45"/></g><circle r="10" fill="#15262a"/><circle r="7"/><path d="M0 -6L4 0 0 6 -4 0Z" fill="#81dbce"/></svg></div><div class="mark"><h1>流亡舆图</h1><small>国际服繁中 · 1.0.1</small></div>
 <svg class="stars" aria-hidden="true" viewBox="0 0 430 100" fill="none" stroke="currentColor"><g opacity=".45"><circle cx="230" cy="129" r="121"/><circle cx="230" cy="129" r="114"/><circle cx="230" cy="129" r="109" stroke-dasharray="2 6"/><path d="M 0 95 Q 180 -56 430 93M71 0Q148 87 390 71M230 0V100M145 17L214 100M316 17L246 100"/></g><path d="M26 74L98 38L129 62L182 53L230 15L283 46L316 38L371 75L412 62M129 62L160 100M182 53L224 89L283 46" stroke-dasharray="4 4"/><g fill="#ecc982"><circle cx="98" cy="38" r="2"/><circle cx="129" cy="62" r="3"/><circle cx="182" cy="53" r="3"/><circle cx="316" cy="38" r="2"/><circle cx="371" cy="75" r="3"/><path d="M230 6l2 7 6 2-6 2-2 7-2-7-6-2 6-2ZM283 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></g></svg>
-<div class="spacer"></div><div class="guideEntry"><button id="journey" aria-expanded="false" aria-controls="road"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6c3-1 5 0 8 2 3-2 5-3 8-2v13c-3-1-5 0-8 2-3-2-5-3-8-2ZM12 8v13"/></svg><span>新手路线</span></button><button id="t15" aria-expanded="false" aria-controls="high"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 12 12 22 3 12ZM8 13l4-5 4 5M8 17l4-5 4 5"/></svg><span>T15 进阶</span></button></div><button id="pip">置顶小窗</button><button id="fold">收起</button></header>
+<div class="spacer"></div><div class="guideEntry"><button id="journey" aria-expanded="false" aria-controls="road"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6c3-1 5 0 8 2 3-2 5-3 8-2v13c-3-1-5 0-8 2-3-2-5-3-8-2ZM12 8v13"/></svg><span>新手路线</span></button><button id="t15" aria-expanded="false" aria-controls="high"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 21 12 12 22 3 12ZM8 13l4-5 4 5M8 17l4-5 4 5"/></svg><span>T15 进阶</span></button></div><button id="pip" title="置顶小窗">小窗</button><button id="fold">收起</button></header>
 <div id="inside"><nav><button data-mode="0"><svg viewBox="0 0 24 24"><path d="M3 5h18L14 13v5l-4 2v-7ZM6 9h12"/></svg>快捷筛选</button><button data-mode="1"><svg viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"/></svg>刷图推荐</button></nav>
-<div id="high" hidden></div><div id="road" hidden></div><div id="view"></div><footer><span>复制后到仓库搜索框按 <kbd>Ctrl + V</kbd></span><button id="history" disabled>查看刚复制的内容</button></footer></div>
+<div id="high" hidden></div><div id="road" hidden></div><div id="view"></div><footer><span>仓库搜索框粘贴　<kbd>Ctrl + V</kbd></span><button id="history" disabled>查看正则</button></footer></div>
 <div id="toast" role="status"></div><dialog><strong>复制内容</strong><p>已选中文本，可按 Ctrl + C 手动复制。</p><textarea readonly rows="5" aria-label="正则"></textarea><button id="close">关闭</button></dialog><dialog id="index"></dialog></main>
 <div id="home" hidden>小窗已开启 <button id="back">返回网页版</button></div><noscript><style>main{display:none}body{padding:12px}td,th{padding:6px;text-align:left;border:1px solid #365262}table{border-collapse:collapse}</style><h2>POE2 · 重点地图</h2><p>浏览器未启用脚本，可按下表手动选图。普通换界石按词缀数量开槽。0–2 词可放 1 张。3–5 词可放 2 张。6 词及以上可放 3 张。有空位也不用填满。以装置限制和复活次数为准。</p><table><tr><th>地图</th><th>换界石</th><th>2 槽</th><th>3 槽</th><th>注意事项</th></tr><tr><td>大型探险</td><td>T6起 · 推荐T15四词</td><td colspan="2"><strong class="zero soft">! 只炸宝箱可以空碑</strong><details><summary>我想刷怪，查看辐照碑 ›</summary><p>2 槽用 辐照×2，3 槽用 辐照×3。</p></details></td><td>白蓝旋涡已自带大型探险，不要放探险碑。开箱可省下全部碑牌。</td></tr><tr><td>海上四王</td><td>前两王T11+，后两王T14+</td><td colspan="2"><strong class="zero soft">! 首通建议空碑</strong></td><td>只打任务头目不用放碑。按岛名选门票，优先低危词和复活次数。蔓延叢林、哀泣崖壁 T11+。隱密神廟、幽隱島嶼 T14+。</td></tr><tr><td>城塞碎片</td><td>T15+ · 看掉石率</td><td colspan="2"><strong class="zero skip">! 只刷危机碎片不用放碑</strong><details><summary>钢铁或岩石有空槽，我想兼刷 ›</summary><p>2 槽用 辐照×2，3 槽用 辐照×3。</p></details></td><td>看换界石本身的掉石率。青铜城塞建议留空，钢铁和岩石首通建议也留空。</td></tr><tr><td>已淨化</td><td>建议 T15 · 怪物效能</td><td>深渊×2</td><td>深渊×3</td><td>先打腐化聖域，找已淨化。目标是破裂石，兼刷深渊。优先稀有怪数量和稀有度。进无尽深渊可兼刷预兆。只顺路过图也能不加碑。</td></tr><tr><td>陆地探险</td><td>陆地 T14+ · 四词起</td><td>探险×2</td><td>探险×3</td><td>陆地普通图，城市也适用。两碑加遗物和 35% 密度。三碑再多一场探险。先炸双红旗找符文怪。海上白蓝球改选大型探险。</td></tr><tr><td>开阔速刷</td><td>建议 T15 · 开阔图</td><td>裂痕×2</td><td>裂痕×2 ＋ 谵妄</td><td>稳定清怪时第三张加谵妄。跟不上雾就改成三裂痕。先看稳定后额外稀有怪，再选效用或巢裔之血。没点裂痕专精，先少投。</td></tr><tr><td>腐化聖域</td><td>任务阶级 · 至少四词</td><td colspan="2"><strong class="zero soft">! 首通建议空碑</strong><details><summary>我能稳过，想兼刷小怪 ›</summary><p>2 槽用 裂痕×2，3 槽用 裂痕×2 ＋ 辐照。</p></details></td><td>按任务要求选至少四词的换界石。先杀头目，净化周边地图。</td></tr><tr><td>直线速刷</td><td>建议 T14+ · 稳刷</td><td>谵妄 ＋ 裂痕</td><td>谵妄 ＋ 裂痕×2</td><td>适合岔路少、能跟上雾的图。优先断片，再看怪物效用。想专刷且伤害足够，可改双谵妄或三谵妄。雾散得快就退回裂痕专刷。</td></tr><tr><td>普通升图</td><td>升图 · 稳打最高阶</td><td>总督 ＋ 辐照</td><td>总督 ＋ 辐照 ＋ 裂痕</td><td>缺高阶石先把普通王强化。总督优先看头目掉落词。辐照加一级，已有照耀时用裂痕替换或省下该槽。有金、红头目看对应条目。</td></tr><tr><td>強大頭目</td><td>金脸 · 稳打最高阶</td><td colspan="2"><strong class="zero skip">! 只打王不用放碑</strong><details><summary>兼刷小怪，查看配碑 ›</summary><p>2 槽用 深渊×2，3 槽用 深渊×2 ＋ 谵妄。</p></details></td><td>金脸已经是强大头目，省下总督碑。</td></tr><tr><td>致命頭目</td><td>红脸 · 看区域要求</td><td colspan="2"><strong class="zero soft">! 首通建议空碑</strong><details><summary>普通地图能稳杀，再看可选搭配 ›</summary><p>2 槽用 总督 ＋ 辐照，3 槽用 总督 ＋ 辐照×2。</p></details></td><td>只打王不用放碑。先看地图名，海上四王、城塞另有门票要求。</td></tr><tr><td>腐化</td><td>建议 T14+ · 稳刷</td><td>裂痕×2</td><td>裂痕×2 ＋ 辐照</td><td>先检查额外词缀和减抗。只在稳刷、地形开阔时用。近战怕围攻，打得慢就撤掉末张，开荒可以空槽。若已照耀，优先省辐照。</td></tr><tr><td>先行者高塔</td><td>低危 · 按装置要求</td><td colspan="2"><strong class="zero skip">! 只揭图不用放碑</strong><details><summary>我想用「偉大計劃」开路 ›</summary><p>2 槽用 偉大計劃 ＋ 祭祀，3 槽用 偉大計劃 ＋ 祭祀×2。</p></details></td><td>打完头目，记得启动塔顶烽塔。</td></tr><tr><td>傳奇地圖</td><td>看装置</td><td colspan="2"><strong class="zero stop">! 不能放碑</strong></td><td>传奇地图不能添加额外内容时，直接按装置提示开图。</td></tr><tr><td>失败重开</td><td>看装置</td><td colspan="2"><strong class="zero stop">! 失败重开不能放碑</strong></td><td>已经进行中的地图也不能补放。</td></tr><tr><td>其他标记</td><td>看装置</td><td colspan="2"><strong class="zero note">! 先看地图本身</strong></td><td>地标、解锁藏身处不用放碑。流浪商人按底图，终局任务优先看任务条件。</td></tr><tr><td>如何取舍</td><td>看装置</td><td>—</td><td>—</td><td>同图同阶，分别跑几轮。卖出收益减换界石、洗图和按使用次数分摊的碑价。除以总耗时，计入死亡、回城和整理。第三碑若让净收益下降，就保留两张。空槽仍可能出随机机制。左侧优先，顺序不改掉落。</td></tr><tr><td>裂痕材料</td><td>建议 T14+ · 稳刷</td><td>裂痕×2</td><td>裂痕×3</td><td>要材料优先巢裔之血和胎赠。刷金币选金幣、效用，再搭稳定后额外稀有怪。碑价过高就用普通好词碑。清不完时先减一张。</td></tr><tr><td>祭祀预兆</td><td>建议 T14+ · 稳刷</td><td>祭祀×2</td><td>祭祀×3</td><td>首张选贡礼，第二张选降费。第三张补预兆率或额外重骰。两张起有空间才加祭坛，不保证每碑多一个祭坛。没好词就省下第三张。</td></tr><tr><td>深渊骸骨</td><td>建议 T14+ · 稳刷</td><td>深渊×2</td><td>深渊×3</td><td>按词缀选，先额外稀有怪，再看深渊数量和亵渎通货。多放一张不保证多一条沟。缺好词时换一张裂痕，没点专精先少投。</td></tr><tr><td>谵妄断片</td><td>建议 T14+ · 稳刷</td><td>谵妄×2</td><td>谵妄×3</td><td>稀有怪清得快再叠雾效。看断片堆叠、破碎或头目。叠的是雾效和难度，不会因此出现三面镜子。清得慢改看「直线速刷」。</td></tr><tr><td>神庙水晶</td><td>建议 T14+ · 稳刷</td><td>神庙×2</td><td>神庙×3</td><td>先挑额外获得水晶的词。第二、三张只为好词再加，别按碑数预估水晶数。缺好词就单张神庙开烽塔，余槽可用裂痕顺路刷材料。</td></tr><tr><td>希尔妲混搭</td><td>建议 T14+ · 稳刷</td><td>裂痕 ＋ 辐照</td><td>裂痕 ＋ 辐照 ＋ 神庙</td><td>仅在已选该加成时用。每种碑加 8% 固定词缀效果。已照耀就把辐照换成深渊。没点这项可优先同类专刷。不等于同百分比收益提升。</td></tr><tr><td>补充碑牌</td><td>建议 T14+ · 稳刷</td><td>辐照×2</td><td>辐照×3</td><td>山地有碑牌数量加成时用。辐照选怪物效用、掉石数量，再看稀有怪，别高价追词。重复只看词缀，不按张数叠加怪物等级。</td></tr></table></noscript>
 <script>
@@ -380,7 +560,7 @@ function lookupInfo(key){
 const advanced=[{"title":"灰烬仲裁者","tab":0,"icon":-1,"tag":"查卓越之境","goal":"先查「卓越之境」","find":"舆图天赋搜「卓越之境」，悬停看条件。「完成燃燒豐碑」已满足就勾选。没点亮也可能只是没点。","action":"看「先行者之遺」。任务塔点烽塔，进要塞。两侧闸门 T5 起、东西密室 T10 起，拿任务碎片回燃燒豐碑打灰烬。","tip":"打完调查第四戒律，召唤多里亞尼并交谈。首通不用先刷三城塞。","passive":"先点卓越之境，开放稀有碑升级，头目掉石数量提高 15%。查「領主界域」看西密室，「領主影響」看东密室。","points":["卓越之境","領主界域","領主影響"],"plate":"任务先空碑 · 过路省好石","plan":-1,"go":109,"ticket":"T15 低危过路","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\"","altLabel":"不限阶 · 看门槛","alt":"\"階級[ :：]*(1[0-6]|[1-9])(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"神圣仲裁者","tab":0,"icon":-1,"tag":"查神性之力","goal":"再查「神性之力」","find":"若要塞巅峰条件已满足，勾选。否则看聖祖之力、聖母之力各自缺哪座殿，优先补缺的。","action":"先到起源高塔接任务。两殿各备 T15 起，打完开遠古奇物拿原初光輝和原初搖籃。下层反应器合原初核心，上楼打神圣。","tip":"两殿失败可能无法重来。核对复活次数，巅峰战前避开大师选项「蛇首」。","passive":"两殿后优先拿聖祖之力、聖母之力。神性之力增加稀有碑词缀上限，并有 8% 机会不消耗碑牌次数。不会多开槽。","points":["神性之力","聖祖之力","聖母之力"],"plate":"两殿首通空碑 · 登塔用核心","plan":-1,"go":111,"ticket":"T15 两殿 · 避9险","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動|額外投射物|怪物增加.*命中值|更多怪物生命\"","altLabel":"T15 · 避6险","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"补齐核心点","tab":0,"icon":6,"tag":"看核心树总点数","goal":"把核心树补到 75 点","find":"看核心树已投入和未用的点数。缺点就回先行者要塞，找详情明确奖励核心点的节点和任务。","action":"优先相邻、好打的奖励图。打完按提示交互并领点。外围普通图不逐张给核心点，打完神圣也不会自动清空漏图。","tip":"按掉落目标调整多选项。若暂时不缺石，先做净化区，再补开图效率。","passive":"想找好图点先行者尖塔，揭露范围增加 33%。净化区先拿療癒大地。缺石补三个「億萬年」节点。","points":["先行者尖塔","療癒大地","億萬年的宰制","億萬年的惡化","億萬年的汙染"],"plate":"只领点 · 省碑并服从任务阶级","plan":-1,"go":7,"ticket":"低危 · 不限阶","query":"\"階級[ :：]*(1[0-6]|[1-9])(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\"","altLabel":"只看 T15 低危","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"三位大师","tab":0,"icon":11,"tag":"按缺口选加成","goal":"先补你用得上的大师","find":"缺复活先去起点附近腐化聖域。缺石找希爾妲的營地。要找保险箱，再按賈多任务解锁封印的寶庫。","action":"圣域按任务用 T6 起、至少四词的石，杀王净化。希尔妲后续找巨型野兽。贾多需在宝库相连图找容器。","tip":"先开常用的第一行即可。任务和大师选择单独看，切换后核对当前生效的大师。","passive":"多里亞尼选血肉縫補，加一次复活，上限 6。希爾妲选強悍獵物，普通王有 25% 机会升级。賈多可选秘寶探求者。","points":["血肉縫補","強悍獵物","秘寶探求者"],"plate":"圣域首通留空 · 手看至少四词","plan":-1,"go":5,"ticket":"圣域 T15 · 低危","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\"","altLabel":"圣域 T6 起 · 看词数","alt":"\"階級[ :：]*([6-9]|1[0-6])(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"专精一条路线","tab":0,"icon":27,"tag":"先练一条收益线","goal":"近战先试净化加深渊","find":"打开深渊树看点数。没点数就找「靈魂之井」，跟「深淵之力」做附近明确奖励深渊点的图。","action":"先让一条路线成型。专属点与核心 75 点分开。开阔图清得更快，也可以改选裂痕，去黯焰修道院周围做对应任务。","tip":"能稳定清完就转「选刷法」。不用等所有玩法全解锁。","passive":"深渊先沿路拿深淵機率，再选蔓延裂縫增怪。T15 想打地下头目再考虑深淵之怒，注意额外难度。","points":["深淵機率","蔓延裂縫","深淵之怒"],"plate":"先补专属点 · 不强求加碑","plan":-1,"go":16,"ticket":"T15 低危石","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\"","altLabel":"","alt":""},{"title":"净化刷破裂石","tab":1,"icon":12,"tag":"近战首选","goal":"先清圣域，再刷白晶","find":"确认已点「療癒大地」。挑外围还没清的腐化区，走最短路打腐化聖域。用至少四词低危石，空碑杀王。","action":"回舆图认白色水晶「已淨化」。先清地面净化怪和法阵，再下深渊。额外深渊怪不能全算作净化怪。","tip":"没白晶就换片红区。已点法阵联动且地图为普通王，才换总督。","passive":"療癒大地多 8 群已净化怪。淨化的恩賜选召唤法阵，領主界域也选法阵。只有带额外怪物词缀的法阵头目才有 5% 破裂石机会。","points":["療癒大地","淨化的恩賜","領主界域","充能符文"],"plate":"白晶图才配碑 · 圣域留空","plan":6,"go":6,"ticket":"白晶 · 效能≥20%","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\" \"怪物的?效[能用][ :：+]*([2-9][0-9]|[1-9][0-9]{2,}) *%\"","altLabel":"T15 低危石","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"补 T15 库存","tab":1,"icon":8,"tag":"高阶石快用完","goal":"最高阶好石留给金脸","find":"找带金色强大头目的图，优先安全、高掉石率。金脸已经是强大王，不需要总督再升级。","action":"杀掉最终强大头目，缺石顺便清尾怪。没金脸再给普通图放一张总督，赶路用便宜石。","tip":"连跑一批，比较打前打后 T15 库存。回稳就换回收益路线。","passive":"三个「億萬年」各加 10% 王掉石数量。卓越之境再加 15%。掉落数量加成不等于升阶概率。","points":["億萬年的宰制","億萬年的惡化","億萬年的汙染","卓越之境"],"plate":"金脸只杀王 · 不用放碑","plan":-1,"go":0,"ticket":"掉石≥100%","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\" \"換界石掉落.*[1-9][0-9]{2,} *%\"","altLabel":"T15 低危石","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"城塞刷碎片","tab":1,"icon":9,"tag":"打王路线","goal":"看城塞名，别只认红脸","find":"钢铁掉遠古、岩石掉風化、青铜掉褪色危机碎片。想凑套就补缺的那座。进城塞需 T15 起。","action":"挑石头自身换界石掉落率高的。碑牌的掉石数量不提高这三种碎片掉率。三种各一枚可重打灰烬。","tip":"每次换新城塞。重打神圣走两殿和原初核心，别拿危机碎片去起源高塔。","passive":"「先行者的歷史」可选击败五名强大头目。以城塞已强化提示为准，别连砸总督赌计数。强化后头目效用、碎片都翻倍。","points":["先行者的歷史","先行者尖塔","血肉縫補"],"plate":"只刷碎片 · 三座都留空","plan":-1,"go":12,"ticket":"掉石≥100% 避9险","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動|額外投射物|怪物增加.*命中值|更多怪物生命\" \"換界石掉落.*[1-9][0-9]{2,} *%\"","altLabel":"T15 安全优先","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動|額外投射物|怪物增加.*命中值|更多怪物生命\""},{"title":"开阔刷裂痕","tab":1,"icon":23,"tag":"追怪够快","goal":"先圈空地，再开裂痕","find":"找平坦、开阔、少墙的普通图。先去黯焰修道院周边拿裂痕专属点。地图有巢穴也可能同时出现不稳定裂痕。","action":"开裂痕前清附近。优先稳定裂痕，杀新增稀有怪，拿巢裔之血和胎赠。回創生之樹处理母胎。","tip":"追不上怪就减碑或换开阔图。能稳定清完，再用第三张追高阶胎赠。","passive":"先走向風險時刻，稳定后多两名稀有怪。鎖鏈塑形选裂痕群大小，育種計畫可选奢華之胎贈。","points":["風險時刻","鎖鏈塑形","育種計畫"],"plate":"裂痕两张起 · 第三张看清图速度","plan":13,"go":13,"ticket":"怪物任一≥20%","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\" \"怪物的?(效[能用]|稀有度)[ :：+]*([2-9][0-9]|[1-9][0-9]{2,}) *%\"","altLabel":"T15 低危石","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"陆地刷日志","tab":1,"icon":24,"tag":"攒海上门票","goal":"认红旗，先看物免","find":"选能放探险碑的普通陆地图。去金司馬區廢墟周边拿探险专属点。海上白蓝旋涡另走大型探险。","action":"先读遗物限制。物理近战绕开免疫物理伤害，再让有利遗物排前面，后段覆盖更多符文怪标记。","tip":"拿到探險日誌可用来揭海。三槽需要更难的石头，清不动就回两张。","passive":"优先播種和日誌機率。穩定開發选额外炸药，覆盖不够时更好用。伤害不足先别堆危险符文。","points":["播種","日誌機率","穩定開發"],"plate":"只用在陆地 · 先试双探险","plan":14,"go":14,"ticket":"怪物效能≥20%","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\" \"怪物的?效[能用][ :：+]*([2-9][0-9]|[1-9][0-9]{2,}) *%\"","altLabel":"T15 低危石","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\""},{"title":"海上开宝箱","tab":1,"icon":24,"tag":"专拿宝箱","goal":"用日志开海，用石进岛","find":"船点用探險日誌揭海。认白蓝旋涡并核对「大型探險」。红脸四王按岛名走独立路线。","action":"已揭开的岛用换界石进。先检查物免和致命限制，规划炸药覆盖目标宝箱。拿完奖励再换岛。","tip":"普通海岛不套这套。想叠怪物收益再看大型探险配碑，灰色碑牌红次数不生效。","passive":"穩定開發可选炸药。任務繼續能提高大型探险区域等级和词缀上限，先确认能承受再选。","points":["穩定開發","任務繼續"],"plate":"只开箱不用放碑 · 省探险碑","plan":-1,"go":22,"ticket":"T15 安全开箱","query":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\"","altLabel":"物品稀有度≥20%","alt":"\"階級[ :：]*15(\\D|$)\" \"!更少生命|最大抗性|傷害穿透|額外混沌|怪物的暴擊|更少移動\" \"物品的?稀有度[ :：+]*([2-9][0-9]|[1-9][0-9]{2,}) *%\""}],advKey='poe2.guide.atlas.t15.v1';
 const advGroups=[0,1].map(tab=>advanced.map((item,j)=>item.tab===tab?j:-1).filter(j=>j>=0));
 const advPoints=new Set(advanced.flatMap(item=>item.points||[]));
-let purifiedKing=0,highQty=2,high=false,advTab=0,advSelected=advGroups.map(a=>a[0]),advDone=new Set();
+let purifiedKing=0,highQty=2,high=false,advTab=1,advSelected=advGroups.map(a=>a[0]),advDone=new Set();
 function rememberAdvanced(){
  try{window.localStorage.setItem(advKey,JSON.stringify({tab:advTab,selected:advSelected,done:[...advDone]}))}catch{}
 }
@@ -399,9 +579,9 @@ function setHigh(on){
  if(high){if(journey)setJourney(false);mode=1;draw()}
  $('#view').hidden=high||journey;$('#high').hidden=!high;
  $('#t15').setAttribute('aria-expanded',high);
- $('#t15 span').textContent=high?'收起进阶':'T15 进阶';
+ $('#t15 span').textContent=high?'‹ 回刷图':'T15 进阶';
  if(high){paintHigh();book.ownerDocument.defaultView.scrollTo(0,0)}
- else $('#high').innerHTML='';
+ else $('#high').innerHTML='';syncNav();
 }
 function selectHigh(tab,j){
  if(!advGroups[tab]?.includes(j))return;
@@ -418,45 +598,43 @@ function highIcon(item,k){
  if(n<0||n>=40||!Number.isInteger(n))return '<i class="glyph">'+String(k+1).padStart(2,'0')+'</i>';
  return '<i class="glyph atlas" data-icon="'+n+'" style="--sx:'+(n%8)+';--sy:'+Math.floor(n/8)+'"></i>'
 }
-function highPick(j,k){
- const item=advanced[j],done=advDone.has(j),active=advSelected[advTab]===j;
- const control=advTab?'':'<label class="tick"><input type="checkbox" aria-label="完成 '+esc(item.title)+'" data-done="'+j+'" '+(done?'checked':'')+'></label>';
- return '<div class="entry '+(active?'current':'')+(done?' done':'')+'">'+control+
- btn('entry',j,highIcon(item,k)+'<div><b>'+esc(item.title)+'</b><small>'+esc(item.tag)+'</small></div>',advSelected[advTab],'entryBtn')+'</div>'
-}
-function highPlates(item){
- const plan=Number(item.plan),tasks=plan<0?null:data.tasks[plan];
- if(!tasks?.length)return '<div class="warning empty"><strong>⚠　'+esc(item.plate||'碑牌留空')+'</strong></div>';
- const purified=item===advanced[5]&&plan===6;
- const king=purified&&purifiedKing;
- const display=king?[data.tasks[0][0],...tasks.slice(0,2)]:tasks;
- const total=purified?highQty:3,summary=king?'总督碑 1 张 ＋ 深渊碑 '+(total-1)+' 张':purified?'深渊碑 '+total+' 张':item.plate;
- const tuning=purified?'<div class="tune"><div>'+btn('king',0,'金脸 / 不补王',purifiedKing)+btn('king',1,'普通王',purifiedKing)+'</div><div>'+btn('nplate',2,'2 张',highQty)+btn('nplate',3,'3 张',highQty)+'</div></div>':'';
- const allot=display.slice(0,total).map((task,k)=>'<div class="pick">'+line('<em>'+(k+1)+'</em>'+task.name,task.secondary?task.primary.label:'高塔开路',task.primary.q,task.secondary?'复制词缀':'复制碑名')+(task.secondary?more('次选与只搜碑名',line(task.secondary.label,'',task.secondary.q)+line('只搜'+task.name,'',task.base),'alt'):'')+'</div>').join('');
-  return '<section class="wanted"><h3>碑牌</h3><b>'+esc(summary)+'</b>'+tuning+(purified?'<p class="kingTip">'+(esc(item.plate)+(king?'。想触发额外法阵，第一张用总督碑。':''))+'</p>':'')+more('按槽位复制词缀','<p>按顺序拿，有几个空槽就看前几张。</p>'+allot,'allot')+'</section>';
-}
-function highTicket(text,q){
- const label=String(text);
- if(!q?.includes('15('))return label;
- return '仅 T15 · '+label.replace(/(?:只看 )?T15(?:s*·s*|s*)/,'').trim()
+const highLabels=['破裂石','补 T15','城塞碎片','裂痕','探险日志','海上开箱'];
+const playTips=['白晶图配碑 · 圣域留空','金脸只打王，不用放碑','只刷碎片，三座城塞都不放碑','空旷图优先','选陆地 · 避开物免','只开箱，不放碑'];
+function highTicket(t,q){
+ const a=t.replace(/(?:只看 )?T15(?:\s*·\s*|\s*)/,'').replace('怪物任一','稀有或效能').trim();
+ return q?.includes('15(')?'仅 T15 · '+a:t;
 }
 function paintHigh(){
- const j=advSelected[advTab],item=advanced[j],group=advGroups[advTab];
- const size=advGroups[0].length,complete=advDone.size===size;
- const tip=advTab?'一次选一条刷法。跑 10 张同阶图，比较每小时净收益。':complete?'已全部勾选，可以按收益目标挑图。':'对照游戏任务，只勾已经完成的。点任一项查看做法。';
- const rail='<div class="advRail"><div class="switch highTabs">'+btn('htab',0,'补进度 '+advDone.size+'/'+size,advTab)+btn('htab',1,'选刷法',advTab)+'</div><p class="intent">'+tip.replace('照右边的','照')+'</p><div class="entries">'+group.map(highPick).join('')+'</div></div>';
- const go=Number(item.go);
- const mainLink=go>=0?btn('map',go,'查看'+esc(names(go))+' ›',-1,'guideLink'):'';
- const alt=item.alt?more('搜不到？用次选',line(esc(highTicket(item.altLabel||'放宽条件',item.alt)),'',item.alt,'复制次选'),'alt'):'';
- const ticket=item.query?'<section class="highStone">'+line(esc(highTicket(item.ticket||'换界石',item.query)),'',item.query,'复制门票')+alt+'</section>':item.ticket?'<p class="handcheck">'+esc(item.ticket)+'</p>':'';
- const skills=item.points?.length?more('复制繁中天赋名','<div class="nodetips">'+item.points.map((t,m)=>line('<em>'+(m+1)+'</em>'+esc(t),'',t,'复制名称','talent')).join('')+'</div>','pointlist'):'';
- const subtitle=advTab?'选图依据':'如何确认';
- const step=(caption,s)=>s?'<div class="advice"><b>'+caption+'</b><p>'+esc(s)+'</p></div>':'';
- const action=advTab?btn('map',20,'比较净收益 ›',-1,'forward'):complete?btn('htab',1,'转去选刷法 ›',advTab,'forward'):advDone.has(j)?btn('entry',advGroups[0].find(v=>!advDone.has(v)),'看未完成项 ›',j,'forward'):'<button class="forward" data-finish="'+j+'">完成，继续 ›</button>';
- const firstLookup=!advTab&&j<2&&item.points?.length?clip(item.points[0],'复制天赋名'):'';
- const detail='<article class="advCard"><div class="advTitle">'+highIcon(item,group.indexOf(j))+'<h2>'+esc(item.title)+'</h2></div><div class="highGoal">'+esc(item.goal)+firstLookup+'</div>'+step(subtitle,item.find)+ticket+highPlates(item)+step('怎么做',item.action)+step('天赋',item.passive)+skills+step(advTab?'何时换图':'完成标志',item.tip)+'<div class="highActions">'+mainLink+action+'</div>'+more('资料与说明','<p>手动核对游戏任务。勾选仅保存在本机浏览器，停用本地存储时只保留到关页。</p><div class="refs">'+noviceSources.map(([label,url])=>'<a href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>').join('')+'</div>','roadrefs')+'</article>';
- $('#high').innerHTML='<div class="advLayout">'+rail+detail+'</div>';
+ const j=advSelected[advTab],v=advanced[j],todo=advGroups[0].find(k=>!advDone.has(k)),checked=advDone.has(j);
+ const top=tabRow([[1,'选刷法'],[0,'补进度 '+advDone.size+'/5']],advTab,'htab','quicktabs');
+ const steps=advGroups[0].map((n,k)=>'<option value="'+n+'" '+(n===j?'selected':'')+'>'+(advDone.has(n)?'✓ ':'')+(k+1)+'　'+esc(advanced[n].title)+'</option>').join('');
+ const selector=advTab?'<div class="farm">'+advGroups[1].map((n,k)=>btn('entry',n,highIcon(advanced[n],k)+'<span>'+highLabels[k]+'</span>',j,'tile')).join('')+'</div>':'<select id="advStage" aria-label="选择进度">'+steps+'</select>';
+ const step=(name,s)=>s?'<p><b>'+name+'　</b>'+esc(s)+'</p>':'';
+ const deep=Number(v.go)>=0?btn('map',Number(v.go),'查看'+esc(names(v.go)),-1,'guideLink'):'';
+ const points=v.points?.length?more('天赋名复制',v.points.map(n=>line(esc(n),'',n,'复制名称')).join(''),'pointlist'):'';
+ let main='',note='';
+ const stone=v.query?{label:highTicket(v.ticket,v.query),q:v.query,alt:v.alt?{q:v.alt,label:highTicket(v.altLabel,v.alt)}:null}:null;
+ if(advTab){
+  const tasks=v.plan<0?[]:data.tasks[v.plan];
+  const king=j===5&&purifiedKing;
+  const arrangement=king?[data.tasks[0][0],...tasks.slice(0,2)]:tasks;
+  const remind=playTips[j-5];
+  if(!tasks.length)main=notice(remind);
+  else{
+   main='<div class="planhead"><b>'+remind+'</b>'+qtyPick(highQty,'nplate')+'</div>';
+   if(j===5)main+=tabRow([[0,'金脸 / 不补王'],[1,'普通王补法阵']],purifiedKing,'king','king')+(king?'<p class="hintline">点了法阵联动才放总督。</p>':'');
+  }
+  main+=loadout(stone,arrangement.slice(0,highQty));
+  note=step('选图',v.find)+step('打法',v.action)+step('天赋',v.passive)+points+step('换图',v.tip)+'<div class="jump">'+deep+btn('map',20,'比较净收益',-1)+'</div>';
+ }else{
+  main='<div class="miniTitle"><h2>'+esc(v.goal)+'</h2>'+(j<2?clip(v.points[0],'复制天赋名'):'')+'</div><p class="lead">'+esc(v.find)+'</p>'+notice(v.plate)+loadout(stone);
+  main+='<div class="next">'+(checked?'<button data-finish="'+j+'">撤销完成</button>'+(todo==null?btn('htab',1,'选刷法',advTab):btn('entry',todo,'下一项',-1)):'<button data-finish="'+j+'">已完成，继续</button>')+'</div>';
+  if(todo==null)main+='<p>进度已补齐，可直接选刷法。</p>';
+  note=step('任务',v.action)+step('天赋',v.passive)+points+step('完成标志',v.tip)+deep;
+ }
+ $('#high').innerHTML='<article class="pro">'+top+selector+main+more(advTab?'路线与天赋':'任务与天赋',note+roadMore(),'guide')+'</article>';
 }
+
 function routeHigh(){
  const h=location.hash.match(/^#t15(?:=(\d+|farm|check))?$/);if(!h)return;
  if($('dialog').open)$('dialog').close();
@@ -498,26 +676,21 @@ function setJourney(on){
  if(journey){mode=1;draw()}
  $('#road').hidden=!journey;$('#view').hidden=journey;
  $('#journey').setAttribute('aria-expanded',journey);
- $('#journey span').textContent=journey?'收起路线':'新手路线';
+ $('#journey span').textContent='新手路线';
  if(journey){drawRoad();book.ownerDocument.defaultView.scrollTo(0,0)}
- else $('#road').innerHTML='';
+ else $('#road').innerHTML='';syncNav();
 }
 function firstPoints(){
  return more('前 10 点速查 · 复制繁中天赋名','<p>照顺序沿连线点。三个「億萬年」各增加 10% 地图头目掉落的换界石数量，升阶仍看最终强大头目。</p><div class="nodetips">'+pointOrder.map((v,j)=>line(String(j+1).padStart(2,'0')+'　'+v,'',v,'复制名称','talent')).join('')+'</div>','pointlist');
 }
 function drawRoad(){
  const {title,goal,todo,passive,finish,go,min}=stages[phase],last=phase===stages.length-1;
- const pad=v=>String(v+1).padStart(2,'0');
- const picker=stages.map((s,j)=>'<option value="'+j+'" '+(j===phase?'selected':'')+'>'+pad(j)+'　'+esc(s.title)+'</option>').join('');
- const rail=stages.map((s,j)=>btn('step',j,'<i>'+pad(j)+'</i>'+esc(s.title),phase,'chapter')).join('');
+ const picker=stages.map((s,j)=>'<option value="'+j+'" '+(j===phase?'selected':'')+'>'+(j+1)+' / '+stages.length+'　'+esc(s.title)+'</option>').join('');
  const gate=+min>=0?clip(lowStone(+min),'复制'+(+min?' T'+min+'+':'不限阶')+'低危石'):'';
- const dest=+go>=0?btn('map',+go,'查看'+esc(names(+go))+' ›',-1):'';
- const guideIcon=+go>=0?glyph(+go):'<i class="glyph">图</i>';
- const block=(head,body,css='')=>'<div class="lesson '+css+'"><h3>'+head+'</h3><p>'+esc(body)+'</p></div>';
- $('#road').innerHTML='<div class="roadgrid"><div class="rail"><h4>新手路线</h4>'+rail+'</div><article class="roadCard"><div class="stageTitle">'+guideIcon+'<h2>'+esc(title)+'</h2><small>第 '+(phase+1)+' / '+stages.length+' 步</small></div><select id="stage" aria-label="选择新手阶段">'+picker+'</select><div class="progress" aria-hidden="true"><div style="width:'+((phase+1)*100/stages.length)+'%"></div></div><p class="goal">'+esc(goal)+'</p><section>'+block('先做什么',todo)+block('天赋怎么点',passive,'perks')+'</section><div class="jump roadLinks">'+gate+dest+'</div>'+(Number(min)===6?'<p class="handcheck">正则只筛阶级和风险，手动确认至少 4 条词缀与复活次数。</p>':'')+firstPoints()+block('何时继续',finish,'finish')+'<div class="turn"><button data-step="'+(phase-1)+'" '+(phase===0?'disabled':'')+'>‹ 上一步</button><button '+(last?'id="finishRoad"':'data-step="'+(phase+1)+'"')+'>'+(last?'回到刷图推荐':'下一步 ›')+'</button></div>'+roadMore()+'</article></div>';
- const current=$('.chapter[aria-pressed=true]');
- if(current&&$('.rail').offsetHeight) $('.rail').scrollTop=Math.max(0,current.offsetTop-110);
+ const dest=+go>=0?btn('map',+go,'查看'+esc(names(+go)),-1):'';
+ $('#road').innerHTML='<article class="begin"><select id="stage" aria-label="选择新手阶段">'+picker+'</select><div class="progress"><div style="width:'+((phase+1)*100/stages.length)+'%"></div></div><h2>'+esc(goal)+'</h2><p class="lead">'+esc(todo)+'</p>'+(Number(min)===6?notice('手动确认至少四词与复活次数'):'')+'<div class="jump">'+gate+dest+'</div><p class="finish">'+esc(finish)+'</p>'+more('天赋与资料','<p>'+esc(passive)+'</p>'+firstPoints()+roadMore(),'guide')+'<div class="turn"><button data-step="'+(phase-1)+'" '+(phase===0?'disabled':'')+'>上一步</button><button '+(last?'id="finishRoad"':'data-step="'+(phase+1)+'"')+'>'+(last?'回到刷图推荐':'下一步')+'</button></div></article>';
 }
+
 function linkRoad(){
  if(!/^#(?:roadmap|guide|road)(?:=\d+)?$/.test(location.hash))return;
  if($('#index').open)$('#index').close();
@@ -547,7 +720,7 @@ function searchAtlas(q=''){
  const result=searchGroups.map(([title,ids],idx)=>{
  const show=ids.filter(i=>!key||normalize(title).includes(key)||searchText(i).includes(key));
  if(!show.length)return '';hits+=show.length;
- return '<details '+(key||idx===0||idx===1?'open':'')+'><summary>'+esc(title)+'<small>'+show.length+'</small></summary><div class="thumbs">'+show.map(thumb).join('')+'</div></details>';
+ return '<details '+(key||idx===0?'open':'')+'><summary>'+esc(title)+'<small>'+show.length+'</small></summary><div class="thumbs">'+show.map(thumb).join('')+'</div></details>';
  }).join('');
  const find=allNames.filter(v=>normalize(v).includes(key));
  const nr= find.length?'<details '+(key?'open':'')+'><summary>资料库地名索引 <small>'+find.length+'</small></summary><p>地图能否进入以当前装置为准。有特殊标记时按图标判断。</p><div class="rest">'+find.map(nameButton).join('')+'</div></details>':'';
@@ -557,8 +730,8 @@ function searchAtlas(q=''){
 
 function indexPage(){
  const x=$('#index');
- x.innerHTML='<div class="top"><div><h2>图例与地图</h2><button id="done">关闭</button></div><input type="search" id="query" placeholder="查地图名、图标或地图说明，支持简繁…" aria-label="搜索图标或地图名"></div><div id="list"></div><p>资料库地名索引，地图能否进入以当前装置为准。同一图标以悬停文字为准。汉字圆标是攻略分类。图例与名称参考 <a href="https://poe2db.tw/tw/Waystones" target="_blank" rel="noopener noreferrer">流亡 2 编年史 · 换界石</a>、<a href="https://poe2db.tw/tw/Version_0.1.1" target="_blank" rel="noopener noreferrer">高塔</a>、<a href="https://poe2db.tw/tw/Conquerors_of_Wraeclast" target="_blank" rel="noopener noreferrer">征服者</a>、<a href="https://poe2dictionary.com/maps/" target="_blank" rel="noopener noreferrer">地形索引</a>。</p>'+more('原图对照','<div class="reference"></div><div class="refsea"></div>');
- searchAtlas();x.showModal();x.scrollTop=0;$('#query').focus();
+ x.innerHTML='<div class="top"><div><h2>图例与地图</h2><button id="done">关闭</button></div><input type="search" id="query" placeholder="搜地图、图标或提示文字…" aria-label="搜索图标或地图名"></div><div id="list"></div><p>资料库地名索引，地图能否进入以当前装置为准。同一图标以悬停文字为准。汉字圆标是攻略分类。图例与名称参考 <a href="https://poe2db.tw/tw/Waystones" target="_blank" rel="noopener noreferrer">流亡 2 编年史 · 换界石</a>、<a href="https://poe2db.tw/tw/Version_0.1.1" target="_blank" rel="noopener noreferrer">高塔</a>、<a href="https://poe2db.tw/tw/Conquerors_of_Wraeclast" target="_blank" rel="noopener noreferrer">征服者</a>、<a href="https://poe2dictionary.com/maps/" target="_blank" rel="noopener noreferrer">地形索引</a>。</p>'+more('原图对照','<div class="reference"></div><div class="refsea"></div>');
+ searchAtlas();x.showModal();x.scrollTop=0;if(book.ownerDocument.defaultView.innerWidth>540)$('#query').focus()
 }
 
 
@@ -574,19 +747,23 @@ const glyph=atlas;
 const names=i=>markers[i]?.[0]||({2:'金色头目',3:'红色头目',20:'净收益对比'})[i]||data.tt[i];
 const short=i=>({34:'无图标 · 普通图',2:'金脸头目',3:'红脸头目',4:'腐化',5:'腐化圣域',6:'已净化',7:'先行者塔',8:'传奇地图',9:'失败重开',10:'更多标记',0:'普通升图',19:'希尔妲',20:'收益对比'})[i]||names(i);
 const thumb=(i)=>btn('map',i,glyph(i)+short(i),id,'item');
-function menu(group,sel,key,name,icon){
- const list=(key==='map'?searchGroups:group).map(([title,ids])=>'<optgroup label="'+title+'">'+ids.map(i=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+name(i)+'</option>').join('')+'</optgroup>').join('');
- const marks=key==='map'?'<div class="recognise"><div class="shortcuts">'+thumb(34)+'<button id="icons">查地图与图例 ›</button></div>'+(id===34?'<div class="thumbs">'+groups[0][1].slice(1,9).map(thumb).join('')+'</div>':'')+'</div>':''; return marks+'<label class="choose">'+(key==='map'?'地图':'碑牌')+'<select data-switch="'+key+'">'+list+'</select></label><aside class="'+key+'">'+group.map(([title,ids])=>'<h4>'+title+'</h4>'+ids.map(i=>key==='map'?thumb(i):btn(key,i,icon(i)+name(i),sel,'item')).join('')).join('')+'</aside>'
-}
+
 const waystoneDesc=['稀有度或效能 ≥20% · 排除 6 类风险','稀有度和效能均 ≥20% · 排除 4 类风险','排除 9 类风险 · 不限阶','T15–16 · 掉石率 ≥100% · 排除 6 类风险','高亮的石头含危险词，请复查',...tags.slice(5)];
 const tabletNames=i=>data.plain[i][0];
 function quick(){
- const tabs='<div class="switch">'+btn('filter',0,'换界石',filter)+btn('filter',1,'碑牌',filter)+'</div>';
- if(!filter)return tabs+'<article class="quick"><h2>换界石筛选</h2><div class="split">'+[['按用途选',[0,1,2,3,4]],['只看数值',[5,6,7]]].map(([t,l])=>'<section><h3>'+t+'</h3>'+l.map(i=>line(data.rules[i][0],waystoneDesc[i],data.rules[i][1],'复制',i===4?'risk':'')).join('')+(l.length===3?'<p>只看数值时不排除危险词。低危筛选也要复查词缀，能否稳过以自己的角色为准。</p>':'')+'</section>').join('')+'</div></article>';
- const options=new Map();for(const task of [...data.tasks[22],...data.tasks.flat()])if(task.id===kind)for(const p of [task.primary,task.secondary])if(p&&!options.has(p.label)&&p.q!==task.base)options.set(p.label,p.q);
- const rule=data.rules[kind+8],name=tabletNames(kind);
- return tabs+'<div class="columns">'+menu([['选择碑牌',[2,3,1,0,4,5,6,7,8]]],kind,'kind',tabletNames,i=>'<i class="glyph">'+tabletNames(i)[0]+'</i>')+'<article><h2>'+name+(kind===8?'':'碑')+'</h2><section>'+line('只搜碑名','不限词缀',data.plain[kind][1])+(rule?line('常用词缀','匹配其中任意一项',rule[1]):'')+'</section>'+(options.size?'<section><h3>指定词缀 <small>已包含碑名</small></h3>'+Array.from(options,([label,q])=>line(label,'',q)).join('')+'</section>':'<p>先行者高塔开路用，普通辐照没有同样的效果。</p>')+'</article></div>';
+ const top=tabRow([[0,'换界石'],[1,'碑牌']],filter,'filter','quicktabs');
+ if(!filter){
+ const lines=ids=>ids.map(i=>line(data.rules[i][0],i<5?['稀有或效能 ≥20%','稀有和效能均 ≥20%','低危 · 不限阶','T15–16 · 掉石 ≥100%','高亮代表危险'][i]:'仅看数值',data.rules[i][1],'复制',i===4?'risk':'')).join('');
+ return '<article class="quick">'+top+deck(lines([0,1,2,3]))+more('按数值筛选 / 排查危险',lines([4,5,6,7])+'<p>数值筛选不排除危险词，开图前核对词缀。</p>','backup')+'</article>';
+ }
+ const kinds=[2,3,1,0,4,5,6,7,8].map(i=>[i,i===0?'总督':tabletNames(i)]);
+ const options=new Map();
+ for(const task of [...data.tasks[22],...data.tasks.flat()])if(task.id===kind)for(const p of [task.primary,task.secondary])if(p&&!options.has(p.label)&&p.q!==task.base)options.set(p.label,p.q);
+ const rule=data.rules[kind+8],name=kind===0?'总督':tabletNames(kind);
+ const rows=Array.from(options,([title,q])=>line(esc(title),'',q));
+ return '<article class="quick">'+top+tabRow(kinds,kind,'kind','kinds')+deck(line(name+(kind===8?'':'碑'),'不限词缀',data.plain[kind][1])+(rule?line('常用词缀','匹配任一项',rule[1]):'')+rows.slice(0,2).join(''))+(rows.length>2?more('更多词缀',rows.slice(2).join(''),'backup'):'')+(kind===8?'<p>先行者高塔开路用。</p>':'')+'</article>';
 }
+
 function net(){
  return '<p>'+data.items[20].body.join('').replace('左侧优先','首张优先')+'</p><section class="profit"><b>每组总计</b><b>2 张碑</b><b>3 张碑</b>'+['卖出 D','成本 D','耗时 分钟'].map((name,j)=>'<span>'+name+'</span>'+[0,1].map(k=>'<input aria-label="'+(k+2)+'张碑 '+name+'" data-n="'+(j*2+k)+'" type="number" min="0" step="any" value="'+esc(inputs[j*2+k])+'">').join('')).join('')+'</section><p id="net"></p><button id="reset">清空数据</button>';
 }
@@ -597,44 +774,78 @@ function calc(){
 }
 const label=s=>s.replace('怪物任一20+','怪物稀有度或效能 ≥20%').replace('掉石 ≥','掉石率 ≥').replace('低危不限阶','不限阶，低危').replace('物品稀有20+','物品稀有度 ≥20%');
 const jump=ids=>'<div class="jump">'+ids.map(m=>btn('map',m,names(m)+' ›',-1)).join('')+'</div>';
-function ordinary(){
- const routes=[[1,'空旷、好跑','刷裂痕材料'],[11,'长廊、岔路少','跟雾刷断片'],[0,'缺高阶石','强化普通头目']];
- return '<div class="head">'+glyph(34)+'<h2>无图标 · 普通图</h2></div><p>节点上方没有额外标记，按这张图的用途选。</p><div class="warning"><strong>只赶路，碑牌全留空</strong><div>新手开图或只想连通路线，用能稳过的便宜石。</div></div><section><h3>换界石 <small>赶路用</small></h3>'+line('低危 · 不限阶','按装置要求选阶级',data.ticket[1].s.q,'复制门票')+'</section><h3 class="routesTitle">想多刷一点？按地形选</h3><div class="routes">'+routes.map(([m,t,n])=>'<button data-map="'+m+'"><b>'+t+'</b><span>'+n+'　›</span></button>').join('')+'</div>'+more('怎么认地图？','<p>先看蓝色节点正上方有没有脸、旋涡或特殊标志，再看悬停文字。地形不熟时先走低投入路线。周围地貌与发光特效不一定代表图内有相应机制。</p>','guide')
+const commons=[[34,'无图标'],[2,'金脸'],[3,'红脸'],[6,'已净化'],[22,'大探险']];
+const plainMaps=[[34,'赶路'],[1,'空旷'],[11,'长廊'],[0,'补石']];
+function menuBar(){
+ const focus=!named&&plainMaps.some(([i])=>id===i)?34:id;
+ const other=named||!commons.some(([i])=>i===focus);
+ const lens='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>';
+ return '<div class="mapbar">'+commons.map(([i,n])=>btn('map',i,glyph(i)+'<span>'+n+'</span>',named?-1:focus,'tile')).join('')+'<button class="tile" id="catalog" aria-pressed="'+!!other+'">'+lens+'<span>查全部</span></button></div>';
 }
-
+const tabRow=(list,a,key,css='')=>'<div class="choice '+css+'">'+list.map(([i,n])=>btn(key,i,n,a)).join('')+'</div>';
+const normalTabs=()=>tabRow(plainMaps,id,'map','land');
+const notice=(s,more='',type='')=>'<div class="notice '+type+'"><strong>'+esc(s)+'</strong>'+more+'</div>';
+const deck=rows=>'<div class="deck">'+rows+'</div>';
+const qtyPick=(value,attr)=>tabRow([[2,'2 张'],[3,'3 张']],value,attr,'qty');
+function loadout(stone,tasks=[],optional=''){
+ const picks=tasks.map((task,k)=>'<div class="pick">'+line('<em>'+(k+1)+'</em>'+esc(task.name),task.secondary?esc(task.primary.label):'高塔开路',task.primary.q,task.secondary?'复制词缀':'复制碑名')+'</div>').join('');
+ const low=stone?.alt?line('换界石',esc(stone.alt.label),stone.alt.q,'复制次选'):'';
+ const alt=tasks.map((task,k)=>task.secondary?line('<em>'+(k+1)+'</em>'+esc(task.name),esc(task.secondary.label),task.secondary.q,'复制次选'):'').join('');
+ const any=[...new Map(tasks.filter(t=>t.secondary).map(v=>[v.base,v.name])).entries()].map(([q,n])=>line(esc(n),'不限词缀',q,'只搜名字')).join('');
+ const note=low+alt+any+optional;
+ return deck((stone?line('换界石',esc(stone.label),stone.q,'复制门票','stone'):'')+picks)+(note?more('搜不到？换条件',note,'backup'):'');
+}
+function ordinary(){
+ return normalTabs()+notice('只赶路，不放碑')+deck(line('换界石','低危 · 不限阶',data.ticket[1].s.q,'复制门票'))+more('怎么选普通图？','<p>蓝点上方没有额外图标就选普通图。只想连通路线用赶路，空旷图刷裂痕，长廊跟雾，缺高阶换界石选补石。</p>','guide');
+}
 
 function guide(i){
  if(i>=100)return special(i);
  if(i>=37&&i<=56)return target(i);
  if(i===34)return ordinary();
  if(i===28)return caption(i)+'<div class="warning"><strong>前哨不放碑，打相连地图</strong><div>想招更多部队，选能稳打的高阶石，再看换界石掉落率。</div></div><section><h3>相连地图用石</h3>'+line('能稳打的最高阶','掉石率 ≥100%',data.ticket[0].p.q,'复制门票')+more('次选',line('低危不限阶','按相连地图要求',data.ticket[0].s.q),'alt')+'</section>'+jump([26,113]);if(markers[i]){const x=markers[i];return '<div class="head">'+glyph(i)+'<h2>'+x[0]+'</h2></div><div class="warning"><strong>⚠　'+x[2]+'</strong><div>'+x[3]+'</div></div>'+([25,28,29].includes(i)?'<h3>没有其他标记？按地形选</h3>'+jump([1,11,0]):'')+(i===26?jump([113,28,5,23,12]):'')+([24,25,26,36].includes(i)?ticketCheap(0):'')+'<p>多个图标同时出现时，优先查看任务要求和地图装置的限制。</p>'}
- const o=data.items[i],w=warn[i],t=data.ticket[i],plan=o.plan[qty-2],active=plan&&(!w||extra),slots=active?'<div class="switch slots">'+btn('qty',2,'2 张',qty)+btn('qty',3,'3 张',qty)+'</div>':'';
- let page='<div class="head">'+glyph(i)+'<h2>'+names(i)+'</h2>'+slots+'</div>';
- if(i===7&&named&&named!=='先行者高塔')page+='<p>这是高塔底图。看见塔标记或启动烽塔的目标时按本页选，只有普通节点可按地形选。</p>'+jump([34]);if(i===20)return page+net();if(i===10)return page+'<p>对照节点上方的图标。目标栏的图标用于说明在地图内要做什么。</p>'+jump([24,25,26,27,28,35,36]);
- if(w)page+='<div class="warning '+w[0]+'"><strong>⚠　'+w[2]+'</strong><div>'+w[3]+'</div>'+(w[4]?'<button id="also" aria-expanded="'+extra+'">'+(extra?'收起兼刷搭配 −':w[4]+' ＋')+'</button>':'')+'</div>';
- if(i===3||i===2)page+='<div class="checkname">海岛或城塞？按图名选票'+jump([23,12])+'</div>';if(i===3)page+='<div class="anomaly"><p>看见异常地图？直接点图名</p>'+jump(category.get('异常地图')||[])+'</div>';if(i===23)page+='<section><h3>换界石 · 按岛名选低危票</h3>'+[t.p,t.s].map((v,k)=>line(data.seaText[k+1],'最低 T'+v.min,v.q)).join('')+'</section>';
+ const o=data.items[i],w=warn[i],t=data.ticket[i],plan=o.plan[qty-2];
+ if(i===20)return caption(i)+net();
+ if(i===10)return caption(i)+jump([24,25,26,27,28,35,36]);
+ const active=!!(plan&&(!w||extra));
+ const common=commons.some(([k])=>k===i),plain=plainMaps.some(([k])=>i===k);
+ let page=plain?normalTabs():(!common||named?caption(i):'');
+ const extras={2:'兼刷小怪',3:'普通图兼刷',5:'兼刷小怪',7:'开路搭配',12:'钢铁 / 岩石兼刷',22:'兼刷小怪'};
+ if(i===7&&named)page+='<p>有塔标记才按高塔选。普通节点看地形。</p>'+jump([34]);
+ if(w){
+ const detailsButton=w[4]?'<button id="also" aria-expanded="'+extra+'">'+(extra?'只做主目标':extras[i]||'兼刷')+'</button>':'';
+ const custom={2:'只打王，不放碑',3:'首通建议不放碑',5:'首通不放碑 · 至少四词',7:'只揭图，不放碑',22:'只开箱，不放碑',12:'只刷碎片，不放碑'};
+ page+=notice(extra?(i===12?'仅钢铁或岩石城塞':'兼刷时才加碑'):custom[i]||w[2],detailsButton,extra?'info':w[0]);
+ if(i===22)page+='<p class="hintline">自带大型探险，别再放探险碑。</p>';
+ if(i===3||i===2)page+='<div class="checkname">特殊图先看图名'+jump([23,12])+'</div>';
+ if(i===3)page+=more('异常地图按图名选',jump(category.get('异常地图')||[]),'backup');
+ if(i===23)page+=deck([t.p,t.s].map((v,k)=>line(data.seaText[k+1],'最低 T'+v.min,v.q,'复制门票')).join(''));
+ }
+ const desc=({0:'普通王升阶',1:'开阔刷裂痕',4:'腐化刷怪',6:'先清地面，再下深渊',11:'跟雾刷断片',14:'只用于陆地'})[i]||'推荐碑牌';
+ if(active)page+='<div class="planhead"><b>'+desc+'</b>'+qtyPick(qty,'qty')+'</div>';
  if(plan){
- const title=({0:'能稳打的最高阶',1:'推荐 T15',2:'能稳打的最高阶',3:'按区域要求',5:'任务阶级 · 至少四词',6:'推荐 T15',7:'按装置要求',12:'最低 T15',14:'推荐 T14+ · '+(qty===3?'六词':'四词'),22:'最低 T6 · 推荐 T15 '+(active&&qty===3?'六词':'四词')})[i]||'推荐 T14+';
- page+='<section><h3>换界石 <small>门票</small></h3>'+line(title,label(t.p.label),t.p.q,'复制门票')+more(i===5||i===7?'已能稳刷高阶？看进阶石':'搜不到？换宽松条件',line('次选',label(t.s.label),t.s.q),'alt')+'</section>';
+ const stoneLabel=({0:'高阶 · 掉石 ≥100%',2:'高阶 · 掉石 ≥100%',3:'T14+ 低危',5:'T6+ 低危 · 按任务选阶',7:'低危 · 按装置选阶',12:'T15+ · 掉石 ≥100%',14:'T14+ · 效能 ≥20% · '+(qty===3?'六词':'四词'),22:'T15+ · 物品稀有 ≥20% · '+(active&&qty===3?'六词':'四词')})[i]||('T'+t.p.min+'+ · '+label(t.p.label));
+ const alt={q:t.s.q,label:(i===5||i===7?'进阶 · ':'')+label(t.s.label)};
+ page+=loadout({label:stoneLabel,q:t.p.q,alt},active?data.tasks[i].slice(0,qty):[]);
  }
- if(active){
- page+='<section><h3>碑牌 <small>'+plan.label+'</small></h3>'+data.tasks[i].slice(0,qty).map((task,k)=>'<div class="pick">'+line('<em>'+(k+1)+'</em>'+task.name,task.secondary?task.primary.label:'高塔开路',task.primary.q,task.secondary?'复制词缀':'复制碑名')+(task.secondary?more('次选与只搜碑名',line(task.secondary.label,'',task.secondary.q)+line('只搜'+task.name,'',task.base),'alt'):'')+'</div>').join('')+'</section>';
- }
- if(active)page+='<p class="tip">只有 1 槽就拿第 1 张。'+data.notes[i].replace('看重点页','请单选对应地图')+'</p>';
- const body=o.body.join(i===10||i===23?'<br>':'').replace('左侧优先','首张优先');
- page+=more('打法与注意事项','<p>'+body+'</p>'+(plan?'<p>'+t.note+' 词缀条数和特殊任务要求需自行核对。</p>':'')+(active?clip(plan.query,'复制整组碑名'):'')+more('比较两张和三张的净收益',net()),'guide');
- return page;
+ const body=o.body.join(i===23?'<br>':'').replace('左侧优先','首张优先');
+ const info=(w?'<p>'+w[3]+'</p>':'')+'<p>'+body+'</p>'+(plan?'<p>'+t.note+' 阶级、词数与槽位以装置为准。</p>':'')+(active?'<p>只有一槽就用第一张。'+data.notes[i].replace('看重点页','查对应地图')+'</p>'+clip(plan.query,'复制整组碑名')+btn('map',20,'比较收益',-1,'netBtn'):'');
+ return page+more('打法与注意事项',info,'guide');
+}
+function syncNav(){
+ book.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',!high&&!journey&&+b.dataset.mode===mode));
 }
 function draw(){
- book.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
- const old=$('aside')?.scrollTop||0;
- view.innerHTML=mode?'<div class="columns">'+menu(groups,id,'map',names,glyph)+'<article>'+guide(id)+'</article></div>':quick();
- if(mode){if(named&&id===34){$('article').innerHTML=ordinaryLookup(named)}else if(named){$("article .head").insertAdjacentHTML("afterend",'<p>地图名　'+esc(named)+'</p>')}const b=book.ownerDocument.createElement('button');b.id='catalog';b.textContent='查地图与图例 ›';$('article .head').append(b)}calc();if($('aside')){$('aside').scrollTop=old;const b=$('aside [aria-pressed=true]');if(b&&($('aside').getBoundingClientRect().bottom<b.getBoundingClientRect().bottom||$('aside').getBoundingClientRect().top>b.getBoundingClientRect().top))$('aside').scrollTop=b.offsetTop-50}
+ syncNav();
+ view.innerHTML=mode?menuBar()+'<article class="guidePage">'+(named&&id===34?ordinaryLookup(named):guide(id))+'</article>':quick();
+ if(named&&mode&&id!==34)$('article .head')?.insertAdjacentHTML('afterend','<p>'+esc(named)+'</p>');
+ calc();
 }
+
 function choose(k,v){
  if(high)setHigh(false);
  if(journey)setJourney(false);
- if(k==='map'){if($('#index').open){$('#index').close();$('#index').innerHTML=''}id=v;extra=false;named="";book.ownerDocument.defaultView.scrollTo(0,0)}if(k==='mode')mode=v;if(k==='kind')kind=v;if(k==='qty')qty=v;if(k==='filter')filter=v;draw();
+ if(k==='map'){mode=1;if($('#index').open){$('#index').close();$('#index').innerHTML=''}id=v;extra=false;named="";book.ownerDocument.defaultView.scrollTo(0,0)}if(k==='mode')mode=v;if(k==='kind')kind=v;if(k==='qty')qty=v;if(k==='filter')filter=v;draw();
 }
 function notify(s){clearTimeout(timer);$('#toast').textContent=s;timer=setTimeout(()=>$('#toast').textContent='',2100)}
 function manual(){$('textarea').value=last;$('dialog').showModal();$('textarea').select()}
@@ -644,19 +855,18 @@ async function copy(b){
  catch{
  const ta=doc.createElement('textarea');ta.value=last;ta.style='position:fixed;left:-9000px';book.append(ta);ta.select();let ok=false;try{ok=doc.execCommand('copy')}catch{}ta.remove();b.focus();if(!ok){manual();return}
  }
- const label=b.closest('#high .row')?.querySelector('.txt b')?.textContent; notify(pointOrder.includes(last)||advPoints.has(last)?'已复制 '+last+' · 去舆图天赋树搜索':label?'已复制 '+label+' · 仓库 Ctrl + V':'已复制　·　仓库搜索框 Ctrl + V');
+ b.classList.add('copied');setTimeout(()=>b.classList.remove('copied'),1400);notify(pointOrder.includes(last)||advPoints.has(last)?'已复制 '+last+' · 搜舆图天赋':'已复制 · 仓库 Ctrl + V');
 }
 book.addEventListener('input',e=>{if(e.target.id==='query'){searchAtlas(e.target.value);$('#index').scrollTop=0;return}if(e.target.dataset.n!=null){inputs[+e.target.dataset.n]=e.target.value;calc()}});
-book.addEventListener('change',e=>{if(e.target.dataset.done!=null){setDone(+e.target.dataset.done,e.target.checked);return}if(e.target.id==='stage'){setStage(+e.target.value);return}if(e.target.dataset.switch)choose(e.target.dataset.switch,+e.target.value)});
+book.addEventListener('change',e=>{if(e.target.dataset.done!=null){setDone(+e.target.dataset.done,e.target.checked);return}if(e.target.id==='advStage'){selectHigh(0,+e.target.value);return}if(e.target.id==='stage'){setStage(+e.target.value);return}if(e.target.dataset.switch)choose(e.target.dataset.switch,+e.target.value)});
 book.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.htab!=null){selectHigh(+b.dataset.htab,advSelected[+b.dataset.htab]);return}
  if(b.dataset.entry!=null){selectHigh(advTab,+b.dataset.entry);return}
- if(b.dataset.finish!=null){setDone(+b.dataset.finish,true);return}
+ if(b.dataset.finish!=null){setDone(+b.dataset.finish,!advDone.has(+b.dataset.finish));return}
  if(b.dataset.king!=null||b.dataset.nplate!=null){
-  const open=$('.allot')?.open;
   if(b.dataset.king!=null)purifiedKing=+b.dataset.king;else highQty=+b.dataset.nplate;
-  paintHigh();if(open&&$('.allot'))$('.allot').open=true;return
+  paintHigh();return
  }
  if(b.dataset.step!=null){setStage(+b.dataset.step);return}if(b.dataset.q){copy(b);return}
  for(const k of ['mode','map','kind','qty','filter'])if(k in b.dataset){choose(k,+b.dataset[k]);if(b.dataset.who){named=b.dataset.who;draw()}$('#view button[data-'+k+'="'+b.dataset[k]+'"]')?.focus({preventScroll:true});return}
@@ -664,7 +874,7 @@ book.addEventListener('click',e=>{
  case 't15':setHigh(!high);break;
  case 'journey':setJourney(!journey);break;
  case 'finishRoad':setJourney(false);break;
- case 'icons':case 'catalog':indexPage();break;case 'done':$('#index').close();$('#index').innerHTML='';break;case 'also':extra=!extra;draw();break;
+ case 'icons':case 'catalog':if(high)setHigh(false);if(journey)setJourney(false);indexPage();break;case 'done':$('#index').close();$('#index').innerHTML='';break;case 'also':extra=!extra;draw();break;
  case 'reset':inputs.fill('');book.querySelectorAll('input').forEach(v=>v.value='');calc();break;
  case 'history':manual();break;
  case 'close':$('dialog').close();break;
@@ -683,7 +893,7 @@ async function togglePip(){
  try{
  const w=await window.documentPictureInPicture.requestWindow({width:350,height:554});
  pip=w;w.document.head.append(document.querySelector('style').cloneNode(true));w.document.title='流亡舆图';w.document.documentElement.lang='zh-Hans';w.document.body.append(book);home.hidden=false;$('#pip').textContent='返回网页';
- w.addEventListener('pagehide',()=>{document.body.prepend(book);pip=null;home.hidden=true;$('#pip').textContent='置顶小窗';if(book.classList.contains('folded'))fold()},{once:true});
+ w.addEventListener('pagehide',()=>{document.body.prepend(book);pip=null;home.hidden=true;$('#pip').textContent='小窗';if(book.classList.contains('folded'))fold()},{once:true});
  }catch{notify('当前浏览器不支持置顶，可用新版 Edge 或 Chrome 打开。')}
 }
 home.querySelector('button').onclick=()=>pip?.close();draw();linkLookup();linkRoad();routeHigh();
