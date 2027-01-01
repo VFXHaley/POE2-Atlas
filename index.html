@@ -68,6 +68,13 @@ details{border-top:1px solid var(--stroke);padding-bottom:4px}
 #manual textarea{margin:6px 0}
 @media(min-width:430px){.item{display:inline-flex;width:49%}.item:nth-child(even){margin-right:2%}}
 
+#download{display:flex;gap:6px;margin-top:8px;min-height:32px;justify-content:center;align-items:center;color:#ffda90;text-decoration:none;font-size:13px}
+#download span{text-decoration:underline;text-underline-offset:3px}
+#download small{font-size:11px}
+#download:hover{background:#5a42254d;color:#fff2bc}
+#book.folded #download,body.mini #download{display:none}
+@media(max-height:680px){#book{padding-top:6px}}
+
 </style>
 </head>
 <body>
@@ -78,6 +85,10 @@ details{border-top:1px solid var(--stroke);padding-bottom:4px}
 <button id="lookup">查地图名</button>
 <button id="ledger">算收益</button>
 </div>
+<a id="download" href="./index.html" download="POE2-Atlas.html" title="下载单个 HTML 文件，双击即可离线使用" hidden>
+<svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1v9m-4-4 4 4 4-4M2 10v4h12v-4"/></svg>
+<span>下载离线版</span><small>单个 HTML，双击打开</small>
+</a>
 <dialog id="index" aria-label="图例与地图"></dialog>
 <dialog id="other" aria-label="辅助工具"></dialog>
 <dialog id="manual" aria-label="手动复制"><h2>浏览器未允许复制</h2><p>已选中内容，按 Ctrl + C 复制。</p><textarea aria-label="筛选条件" rows="5" readonly></textarea><button id="dismiss">返回</button></dialog>
@@ -3105,6 +3116,7 @@ async function detach(){
   render();
  }catch{showTool('置顶小窗','<p>浏览器没有允许画中画。可以在当前页继续使用，或用新版 Edge、Chrome 打开。</p>')}
 }
+if(location.protocol==='https:'||location.protocol==='http:')$('#download').hidden=false;
 if(!window.documentPictureInPicture)$('#pip').hidden=true;
 document.getElementById('return').onclick=()=>pipWindow?.close();
 function readLink(){
